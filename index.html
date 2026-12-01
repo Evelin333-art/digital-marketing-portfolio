@@ -209,46 +209,66 @@ h2+.lede{margin-top:1.25rem}
 .ph{position:absolute;width:25em;height:51em;border-radius:3.6em;background:#1d1a17;padding:.9em;box-shadow:0 2.4em 4em -1.4em rgba(50,35,15,.45);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .proj:hover .ph,.pf:hover .ph{transform:translateY(-1.2em)}
 .scr{height:100%;border-radius:2.8em;overflow:hidden;background:#fff;display:flex;flex-direction:column;color:#2A201A}
-.hd{display:flex;align-items:center;gap:.9em;padding:3em 1.6em 1em}
-.hd i{width:3em;height:3em;border-radius:50%;background:linear-gradient(135deg,#E9C48F,#B9763A)}
-.hd b{font:500 1.5em var(--sans)}
-.art{flex:1;position:relative;padding:2em;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.art .t{font:600 3.5em/1 var(--serif);letter-spacing:-.01em;margin:0 0 .35em}
-.a1{background:linear-gradient(170deg,#EBC995,#C98B4B);color:#fff}
+.hd{display:flex;align-items:center;gap:.9em;padding:2.3em 1.6em 1em}
+.hd b{font:600 1.35em var(--sans)}
+.hd small{display:block;font:400 1.05em var(--sans);margin-top:.18em;color:#6e5e51}
+.cafe-avatar{display:grid;place-items:center;flex:none;width:3.3em;height:3.3em;border-radius:50%;background:#44503F;color:#F6EEDC}
+.cafe-avatar em{font:500 1.45em var(--serif)}
+.art{flex:1;position:relative;padding:1.6em;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.art .t{font:600 3.4em/1 var(--serif);letter-spacing:-.01em;margin:0 0 .35em}
+.art .art-kicker{position:absolute;top:1.6em;left:1.6em;font:600 1.05em var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.a1{background:#57412e;color:#fff}
+.a1 .slow-hour-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.a1::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(29,21,15,.91),rgba(29,21,15,.55) 29%,transparent 62%,rgba(29,21,15,.55))}
+.a1 .t,.a1 .art-note,.a1 .art-kicker{z-index:1}
+.a1 .t,.art-note{position:relative}
+.art-note{font:500 1.2em/1.4 var(--sans);margin:0}
 .a2{background:#F3E7D3;color:#3b3228}
-.a2 small{font-size:1.5em;position:absolute;top:1.6em;right:1.8em;opacity:.7}
-.a2 ul{list-style:none;margin:0 0 1.4em;padding:0}
-.a2 li{font:500 2.1em var(--serif);padding:.2em 0;border-bottom:1px solid rgba(59,50,40,.18)}
-.dots{display:flex;gap:.7em}.dots i{width:1.2em;height:1.2em;border-radius:50%;background:rgba(59,50,40,.25)}.dots i.on{background:#B9763A}
+.a2 small{font-size:1.15em;position:absolute;top:1.5em;right:1.45em}
+.a2 ul{list-style:none;margin:.15em 0 .9em;padding:0}
+.a2 li{font:500 1.85em var(--serif);padding:.16em 0;border-bottom:1px solid rgba(59,50,40,.22)}
+.dots{display:flex;gap:.5em}.dots i{width:.6em;height:.6em;border-radius:50%;background:#BBA88F}.dots i.on{background:#8A5527}
 .a3{background:#44503F;color:#F6EEDC}
-.poll b{display:block;background:#F6EEDC;color:#44503F;border-radius:9em;padding:.7em 1.3em;font:500 1.6em var(--sans);margin-top:.6em}
-.ft{display:flex;gap:1.4em;padding:1.2em 1.6em 2.2em}
-.ft svg{width:2.6em;height:2.6em;fill:none;stroke:#2A201A;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.cup{position:absolute;top:5em;left:50%;width:16em;margin-left:-8em}
-.steam{fill:none;stroke:#FFF6E6;stroke-width:3;stroke-linecap:round;opacity:0;animation:steam 3.4s ease-in-out infinite}
-.s2{animation-delay:.6s}.s3{animation-delay:1.2s}
-@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-8px)}}
-.v-soc .p1{left:7%;top:12%;rotate:-5deg}.v-soc .p2{left:37.5%;top:5%}.v-soc .p3{left:68%;top:12%;rotate:5deg}
-@container (max-width:560px){.v-soc .stage{font-size:1.5cqw}.v-soc .p1{left:11%;top:10%}.v-soc .p2{left:51%;top:4%}.v-soc .p3{display:none}}
+.a3 .art-kicker{left:0;right:0;top:0;padding:1.15em 1.55em;border-top:2px solid #C0C6B4}
+.poll b{display:block;background:#F6EEDC;color:#44503F;border-radius:9em;padding:.56em 1em;font:500 1.34em var(--sans);margin-top:.48em}
+.ft{display:flex;gap:1.1em;padding:.8em 1.45em .5em}
+.ft svg{width:2.15em;height:2.15em;fill:none;stroke:#2A201A;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ft svg:last-child{margin-left:auto}
+.insta-caption{font:400 1.14em/1.35 var(--sans);margin:0;padding:0 1.3em 1.2em}
+.v-soc .p1{left:7%;top:17%;rotate:-5deg}.v-soc .p2{left:37.5%;top:10%}.v-soc .p3{left:68%;top:17%;rotate:5deg}
+@container (max-width:560px){.v-soc .stage{font-size:1.63cqw}.v-soc .p1{left:8%;top:15%}.v-soc .p2{left:51%;top:10%}.v-soc .p3{display:none}}
+
 .bw{position:absolute;background:#fff;color:#202124;overflow:hidden;box-shadow:0 2em 4em -1.6em rgba(40,30,15,.4)}
-.bar{display:flex;align-items:center;gap:.7em;padding:1em 1.4em;background:#F1EFEB;font-size:1.3em}
-.bar i{width:.9em;height:.9em;border-radius:50%;background:#D5CFC4}
-.bar span{margin-left:1em;background:#fff;border-radius:9em;padding:.2em 1.2em;color:#645E56;font-size:.95em}
-.pg{padding:2em 2.4em}
-.sb{border:1px solid #DDD;border-radius:9em;padding:.7em 1.6em;font-size:1.55em;color:#4d5156;margin-bottom:1.6em}
-.res small{font-size:1.3em;color:#5f6368;display:block}
-.res h4{font:500 2em/1.2 var(--sans);letter-spacing:0;color:#1a4fa0;margin:.3em 0}
-.res p{font-size:1.4em;line-height:1.45;color:#4d5156;margin:0 0 1.6em}
-.res .g{display:block;height:1em;border-radius:1em;background:#ECE8E1;margin:.6em 0;width:var(--w)}
-.w1{left:5%;top:9%;width:60%;height:68%}
-.w2{left:48%;top:44%;width:46%;height:50%}
-.w2 .pg{padding:1.6em 2em}
-.w2 h5{font:600 3.2em/1 var(--serif);margin:0 0 .5em;max-width:8em}
-.tiles3{display:flex;gap:1em;margin-top:1.4em}.tiles3 i{flex:1;aspect-ratio:1}
-.leaf{position:absolute;right:2em;top:6em;width:9em;fill:#7C8E6B}
-.pill{position:absolute;font:500 1.6em var(--sans);padding:.35em 1.1em;border-radius:9em;background:#fff;color:#4a5a3f;box-shadow:0 1em 2em -1em rgba(40,30,15,.4)}
-.pl1{left:70%;top:11%}.pl2{left:80%;top:22%}.pl3{left:71%;top:31%}
-@container (max-width:560px){.v-seo .stage{font-size:1.45cqw}.w1{left:5%;top:8%;width:90%;height:64%}.w2{display:none}.pl1{left:8%;top:78%}.pl2{left:34%;top:78%}.pl3{left:54%;top:78%}}
+.bar{display:flex;align-items:center;gap:.55em;padding:.75em 1.25em;background:#F1EFEB;font-size:1.1em}
+.bar i{width:.75em;height:.75em;border-radius:50%;background:#D5CFC4}
+.bar span{margin-left:.7em;background:#fff;border-radius:9em;padding:.2em 1em;color:#645E56}
+.pg{padding:1.35em 2em}
+.sb{display:flex;align-items:center;gap:.55em;border:1px solid #DDD;border-radius:9em;padding:.55em .9em;font-size:1.45em;color:#4d5156}
+.sb svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6}
+.search-tabs{display:flex;gap:1.5em;margin:.65em 0 .85em;border-bottom:1px solid #e5e2dc;font-size:1.15em;color:#5f6368}
+.search-tabs b{color:#1a4fa0;padding-bottom:.4em;border-bottom:1px solid currentColor}
+.res small{font-size:1.2em;color:#5f6368;display:block}
+.res h4{font:500 1.8em/1.2 var(--sans);letter-spacing:0;color:#1a4fa0;margin:.24em 0}
+.res p{font-size:1.27em;line-height:1.4;color:#4d5156;margin:0}
+.search-links{display:flex;gap:.7em 1em;flex-wrap:wrap;margin-top:.62em;color:#1a4fa0;font-size:1.13em}
+.w1{left:5%;top:7%;width:59%;height:35%}
+.w2{left:31%;top:43%;width:64%;height:51%;background:#FAF8F2;color:#354231}
+.shop-nav{display:flex;justify-content:space-between;align-items:center;gap:.6em;padding:.75em 2em;border-bottom:1px solid #DFDED2}
+.shop-nav b{font:600 1.44em var(--serif)}
+.shop-nav span{font-size:1.1em;white-space:nowrap}
+.w2 h5{font:600 2.7em/1 var(--serif);margin:0}
+.shop-intro{font-size:1.18em;margin:.4em 0 0}
+.tiles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em;margin-top:.9em}
+.plant-card{background:#fff;border:1px solid #E7E3D8;min-width:0}
+.tiles3 img{display:block;width:100%;height:auto;aspect-ratio:1.4;object-fit:cover;object-position:center 53%}
+.plant-detail{display:block;padding:.48em .7em .65em}
+.plant-detail b{display:block;font:600 1.47em/1.1 var(--serif);margin-bottom:.25em}
+.plant-detail small{display:block;font:400 1.05em/1.25 var(--sans);color:#586050}
+@container (max-width:560px){
+  .v-seo .stage{font-size:1.34cqw}
+  .w1{left:5%;top:5%;width:90%;height:34%}
+  .w2{left:5%;top:42%;width:90%;height:53%}
+}
 
 /* approach */
 .band{background:var(--black);color:var(--on-dark)}
@@ -285,6 +305,26 @@ footer b{font:600 1.5rem var(--serif);color:var(--on-dark)}
 .case h1{font-size:clamp(2.8rem,8vw,6rem);margin-bottom:1.25rem;letter-spacing:-.02em}
 .lead{font:500 clamp(1.3rem,2.4vw,1.7rem)/1.35 var(--serif);color:var(--mute);max-width:42rem}
 .notice{border:1px solid var(--champ);background:var(--cream);padding:1.1rem 1.4rem;margin:2rem 0 2.75rem;max-width:46rem;font-size:.98rem}
+.case-visual{display:grid;grid-template-columns:1.7fr 1fr;grid-template-areas:"scene detail" "mock mock";gap:.65rem}
+.case-visual .vis{grid-area:mock}
+.case-photo{margin:0;position:relative;overflow:hidden;aspect-ratio:1.45;background:var(--cream)}
+.case-photo img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.case-photo.scene{grid-area:scene}
+.case-photo.detail{grid-area:detail;aspect-ratio:auto}
+@media(max-width:600px){
+  .case-visual.social-campaign .vis{aspect-ratio:1/.77}
+  .case-visual .v-soc .stage{font-size:1.2cqw}
+  .case-visual .v-soc .p1{left:4%;top:13%;rotate:-3deg}
+  .case-visual .v-soc .p2{left:35%;top:7%}
+  .case-visual .v-soc .p3{display:block;left:66%;top:13%;rotate:3deg}
+}
+@media(min-width:1024px){
+  .case-visual{grid-template-columns:2fr 3fr;grid-template-rows:3fr 2fr;grid-template-areas:"scene mock" "detail mock";gap:.85rem}
+  .case-visual.seo-strategy{grid-template-columns:3fr 2fr;grid-template-rows:2fr 1fr;grid-template-areas:"mock scene" "mock detail"}
+  .case-photo{aspect-ratio:auto;min-height:0}
+  .case-visual.seo-strategy .detail img{object-position:center 61%}
+}
+
 .cs{padding-top:3rem;border-top:1px solid var(--line);margin-top:3rem;display:grid;gap:1.25rem 5rem}
 @media(min-width:860px){.cs{grid-template-columns:1fr 1.7fr}}
 .cs>*{min-width:0}
@@ -328,7 +368,7 @@ th{font:400 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;colo
 .pal i{display:block;height:4rem}.pal span{display:block;padding:.45rem .65rem}.pal em{display:block;font-style:normal;color:var(--mute);font-size:.76rem}
 .next{margin-top:4.5rem;padding-top:2.25rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;translate:none}.stage>*{translate:none}.steam{opacity:.6}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;translate:none}.stage>*{translate:none}}
 </style>
 </head>
 <body>
@@ -516,22 +556,65 @@ const ARROW = '<svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke
 
 /* mockup pieces */
 const IC = '<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.4-9.3 9-9.3 9z"/></svg><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 3 10l7 3 3 7z"/></svg>';
-const CUP = '<svg class="cup" viewBox="0 0 100 90"><path class="steam" d="M40 28c-6-6 6-10 0-18"/><path class="steam s2" d="M52 28c-6-6 6-10 0-18"/><path class="steam s3" d="M64 28c-6-6 6-10 0-18"/><path d="M26 36h50v14a25 25 0 0 1-50 0z" fill="#FFF6E6"/><ellipse cx="51" cy="36" rx="25" ry="5" fill="#8A5527"/><path d="M76 40h6a8 8 0 0 1 0 16h-8" fill="none" stroke="#FFF6E6" stroke-width="5"/><ellipse cx="51" cy="80" rx="36" ry="6" fill="#B9763A" opacity=".55"/></svg>';
+const bookmark = '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+const artKickers = ["The Slow Hour", "The Slow Hour", "Stories · The Slow Hour"];
+const postCaptions = ["Weekday afternoons are for slow hours.", "Start with a page or a pencil.", "Pick your afternoon ritual."];
 const ART = [
-  CUP + '<p class="t">Take your<br>slow hour.</p>',
+  '<p class="t">Take your<br>slow hour.</p><p class="art-note">A coffee. A chapter. An hour to yourself.</p>',
   '<small>1 / 4</small><p class="t">Four ways to spend a slow hour.</p><ul><li>Read</li><li>Sketch</li><li>Plan your week</li><li>Do nothing at all</li></ul><span class="dots"><i class="on"></i><i></i><i></i><i></i></span>',
   '<p class="t">What would you do with a slow hour?</p><div class="poll"><b>Read</b><b>Catch up with a friend</b><b>Work in peace</b></div>'
 ];
-const phone = (i, cls = "") => `<div class="ph ${cls}"><div class="scr"><div class="hd"><i></i><b>mapleandmoss.example</b></div><div class="art a${i + 1}">${ART[i]}</div><div class="ft">${IC}</div></div></div>`;
+const slowHourPhoto = '<img class="slow-hour-photo" src="images/maple-slow-hour.webp" width="624" height="624" loading="lazy" decoding="async" alt="Flat white in a ceramic cup beside an open book on a window-lit oak café table.">';
+const plants = [
+  {file:"zz", name:"ZZ plant", detail:"Glossy leaves. Easy to care for.", alt:"ZZ plant with glossy leaves in a muted olive ceramic pot."},
+  {file:"snake", name:"Snake plant", detail:"Upright leaves for narrow spaces.", alt:"Snake plant with upright striped leaves in a terracotta pot."},
+  {file:"pothos", name:"Golden pothos", detail:"Trailing vines for a high shelf.", alt:"Trailing pothos with heart-shaped leaves in a taupe pot."}
+];
+const plantCards = plants.map(({file, name, detail, alt}) => `
+  <div class="plant-card">
+    <img src="images/fernhill-${file}.webp" width="320" height="320" loading="lazy" decoding="async" alt="${alt}">
+    <span class="plant-detail"><b>${name}</b><small>${detail}</small></span>
+  </div>`).join("");
+const phone = (i, cls = "") => `
+  <div class="ph ${cls}"><div class="scr">
+    <div class="hd"><span class="cafe-avatar" aria-hidden="true"><em>M</em></span><div><b>mapleandmoss.example</b><small>Maple &amp; Moss Café</small></div></div>
+    <div class="art a${i + 1}">${i === 0 ? slowHourPhoto : ""}<span class="art-kicker">${artKickers[i]}</span>${ART[i]}</div>
+    <div class="ft">${IC}${bookmark}</div>
+    <p class="insta-caption">${postCaptions[i]}</p>
+  </div></div>`;
 const MOCK = {
   "golden-mess": () => `<div class="stage v-gm"><div class="gm"><div><b>Golden<br><em>Mess</em></b><i></i><small>Brand in development</small></div></div></div>`,
   "social-campaign": () => `<div class="stage v-soc">${phone(0,"p1")}${phone(1,"p2")}${phone(2,"p3")}</div>`,
   "seo-strategy": () => `<div class="stage v-seo">
-    <div class="bw w1"><div class="bar"><i></i><i></i><i></i><span>fernhillplants.example</span></div><div class="pg"><div class="sb">low light plants for flats</div><div class="res"><small>fernhillplants.example › guides</small><h4>Low-Light Houseplants for London Flats | Fernhill Plant Studio</h4><p>Easy plants that cope with dim rooms. Simple care tips and nationwide delivery from Fernhill Plant Studio.</p><i class="g" style="--w:80%"></i><i class="g" style="--w:55%"></i></div></div></div>
-    <div class="bw w2"><div class="bar"><i></i><i></i><i></i></div><div class="pg"><svg class="leaf" viewBox="0 0 60 80"><path d="M30 78C6 60 4 28 30 2c26 26 24 58 0 76z"/></svg><h5>Houseplants for low-light flats</h5><div class="tiles3"><i style="background:#D8DFCB"></i><i style="background:#E9D7C2"></i><i style="background:#CFD8D2"></i></div></div></div>
-    <span class="pill pl1">Learn</span><span class="pill pl2">Buy</span><span class="pill pl3">Visit</span></div>`
+    <div class="bw w1">
+      <div class="bar"><i></i><i></i><i></i><span>Search</span></div>
+      <div class="pg">
+        <div class="sb"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="m12 12 4 4"/></svg>low light plants for flats</div>
+        <div class="search-tabs"><b>All</b><span>Images</span><span>Shopping</span></div>
+        <div class="res">
+          <small>Fernhill Plant Studio · fernhillplants.example › guides</small>
+          <h4>Low-Light Houseplants for London Flats | Fernhill Plant Studio</h4>
+          <p>Easy plants that cope with dim rooms. Simple care tips and nationwide delivery from Fernhill Plant Studio.</p>
+          <div class="search-links"><span>Shop low-light plants</span><span>Beginner care guides</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="bw w2">
+      <div class="bar"><i></i><i></i><i></i><span>fernhillplants.example</span></div>
+      <div class="shop-nav"><b>Fernhill Plant Studio</b><span>Shop &nbsp; Guides &nbsp; Bag (0)</span></div>
+      <div class="pg">
+        <h5>Houseplants for low-light flats</h5>
+        <p class="shop-intro">Easy-care greenery for rooms with less daylight.</p>
+        <div class="tiles3">${plantCards}</div>
+      </div>
+    </div>
+  </div>`
 };
-const vis = (p, cls = "") => `<div class="vis ${cls}" style="--t1:${p.tint}" role="img" aria-label="Preview of the ${p.title} concept exercise">${p.photo ? `<img src="${p.photo}" alt="" loading="lazy">` : MOCK[p.id]()}</div>`;
+const visualDescriptions = {
+  "social-campaign": "Instagram campaign mockups for The Slow Hour, featuring a flat white and open book on a window-lit café table.",
+  "seo-strategy": "Search preview for low-light houseplants and a Fernhill Plant Studio shop mockup with photographs and care notes for ZZ plant, snake plant and golden pothos."
+};
+const vis = (p, cls = "") => `<div class="vis ${cls}" style="--t1:${p.tint}" role="img" aria-label="${visualDescriptions[p.id] || `Preview of the ${p.title} concept exercise`}">${p.photo ? `<img src="${p.photo}" alt="" loading="lazy">` : MOCK[p.id]()}</div>`;
 
 /* home page */
 $("#who").textContent = SITE.who;
@@ -567,6 +650,26 @@ $("#tabs").addEventListener("click", e => { const b = e.target.closest("button")
 showStep(0);
 
 /* case study pages */
+const casePhotos = {
+  "social-campaign": [
+    ["maple-cafe-interior", "An open book and a coffee on a wooden table beside the café window."],
+    ["maple-flat-white-pour", "A barista pours steamed milk into a ceramic cup at the café counter."]
+  ],
+  "seo-strategy": [
+    ["fernhill-shop-interior", "Potted houseplants on wooden displays in a light-filled plant shop."],
+    ["fernhill-monstera-detail", "A mature monstera and smaller plants in ceramic pots on a stone table."]
+  ]
+};
+function caseVisual(project) {
+  const photos = casePhotos[project.id];
+  if (!photos) return `<div class="rv">${vis(project)}</div>`;
+  const [scene, detail] = photos.map(([file, alt], i) => `
+    <figure class="case-photo ${i === 0 ? "scene" : "detail"}">
+      <img src="images/${file}.webp" width="620" height="620" loading="lazy" decoding="async" alt="${alt}">
+    </figure>`);
+  return `<div class="case-visual ${project.id} rv">${scene}${detail}${vis(project)}</div>`;
+}
+
 function renderCase(c) {
   const next = PROJECTS[(PROJECTS.indexOf(c) + 1) % PROJECTS.length];
   const li = s => s.list ? `<ul class="pl">${s.list.map(x => `<li>${x}</li>`).join("")}</ul>` : "";
@@ -574,7 +677,7 @@ function renderCase(c) {
     const v = s.v || "";
     let b = s.p ? `<p class="${v === "big" ? "bigp" : ""}">${s.p}</p>` : "";
     if (v === "tiles") b += `<div class="tiles">${s.list.map(x => { const k = x.indexOf(": "); const head = k > 0 && k < 40 ? `<b>${x.slice(0, k)}</b>${x.slice(k + 2)}` : x; return `<div class="tile">${head}</div>`; }).join("")}</div>`;
-    else if (v === "phones") b += `<div class="phones">${s.cards.map((k, i) => `<figure class="pf rv"><div class="pbox" aria-hidden="true" style="--t1:${c.tint}"><div class="stage">${phone(i)}</div></div><figcaption><b>${k.t}</b>${k.x}</figcaption></figure>`).join("")}</div>`;
+    else if (v === "phones") b += `<div class="phones">${s.cards.map((k, i) => `<figure class="pf rv"><div class="pbox" ${i === 0 ? 'role="img" aria-label="The Slow Hour Instagram mockup with a flat white beside an open book on a window-lit oak café table."' : 'aria-hidden="true"'} style="--t1:${c.tint}"><div class="stage">${phone(i)}</div></div><figcaption><b>${k.t}</b>${k.x}</figcaption></figure>`).join("")}</div>`;
     else if (v === "table") b += `<div class="tw"><table><thead><tr>${s.table.head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${s.table.rows.map(r => `<tr>${r.map((d, i) => i === 2 ? `<td><span class="ip ${d.toLowerCase().startsWith("buy") ? "buy" : ""}">${d}</span></td>` : `<td>${d}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     else if (v === "serp") { const ttl = (s.p.match(/“(.*)”/) || [, ""])[1]; b += `<div class="serp"><small>fernhillplants.example › guides</small><h4>${ttl}</h4><p>${s.cards[0].x}</p></div><div class="pagem"><small>${s.cards[1].t}</small><h3>${s.cards[1].x}</h3></div>`; }
     else if (v === "sitemap") b += `<div class="tree"><div class="box home">Home</div><div class="kids"><div class="box">Shop<div class="tg"><i>Easy-care</i><i>Pet-safe</i><i>Low-light</i></div></div><div class="box">Guides</div><div class="box">About and contact</div></div></div>` + li(s);
@@ -582,7 +685,7 @@ function renderCase(c) {
     else b += li(s);
     return `<section class="cs"><h2>${s.h}</h2><div class="body">${b}</div></section>`;
   };
-  $("#case").innerHTML = `<div class="wrap"><a class="back" href="#projects">← Back to projects</a><br><span class="badge ${c.real ? "live" : ""}">${c.badge}</span><p class="eyebrow">${c.sub}</p><h1 style="margin-top:.6rem">${c.title}</h1><p class="lead">${c.lead}</p><div class="notice">${c.notice}</div><div class="rv">${vis(c)}</div>${c.sections.map(sec).join("")}<div class="next"><a class="btn ghost" href="#${next.id}">Next: ${next.title} ${ARROW}</a><a class="btn" href="#contact">Get in touch ${ARROW}</a></div></div>`;
+  $("#case").innerHTML = `<div class="wrap"><a class="back" href="#projects">← Back to projects</a><br><span class="badge ${c.real ? "live" : ""}">${c.badge}</span><p class="eyebrow">${c.sub}</p><h1 style="margin-top:.6rem">${c.title}</h1><p class="lead">${c.lead}</p><div class="notice">${c.notice}</div>${caseVisual(c)}${c.sections.map(sec).join("")}<div class="next"><a class="btn ghost" href="#${next.id}">Next: ${next.title} ${ARROW}</a><a class="btn" href="#contact">Get in touch ${ARROW}</a></div></div>`;
   document.title = c.title + " | " + SITE.name;
   reveal($("#case"));
 }
