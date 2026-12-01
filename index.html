@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Evelina | Digital Marketing Portfolio</title>
-<meta name="description" content="Portfolio of Evelina, a Level 2 Digital Marketing student in London: a real brand project in development and two fictional concept exercises in social media, SEO and content strategy.">
+<meta name="description" content="Portfolio of Evelina, a Level 2 Digital Marketing student in London: a real brand project in development and three fictional concept exercises in social media, SEO and paid advertising.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F7F2EB">
 <meta name="twitter:card" content="summary">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Evelina | Digital Marketing Portfolio">
-<meta property="og:description" content="A real brand project in development and two fictional concept exercises in social media, SEO and content strategy, by a Level 2 Digital Marketing student in London.">
+<meta property="og:description" content="A real brand project in development and three fictional concept exercises in social media, SEO and paid advertising, by a Level 2 Digital Marketing student in London.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2313100E'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='%23C3A57A'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -282,6 +282,40 @@ h2+.lede{margin-top:1.25rem}
 .card-visual .w2{left:50%;top:13%;width:46%;height:72%}
 .card-visual .tiles3 img{aspect-ratio:1.65}
 
+.resort-visual{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);background:var(--black);color:var(--on-dark)}
+.resort-visual>img{display:block;min-width:0;min-height:0;object-position:55% center}
+.resort-lockup{align-self:center;padding:clamp(1rem,4cqw,3.5rem)}
+.resort-lockup small{display:block;text-transform:uppercase;letter-spacing:.18em;font-size:clamp(.6rem,1.8cqw,.8rem);color:var(--champ-dark)}
+.resort-lockup b{display:block;font:500 clamp(1.5rem,5.4cqw,4rem)/1.02 var(--serif);margin:.4em 0}
+.resort-lockup em{font:italic 400 clamp(.9rem,2.6cqw,1.4rem) var(--serif)}
+.resort-cover{grid-template-columns:minmax(0,1fr)}
+.resort-cover>img{position:absolute;inset:0;object-position:center 55%}
+.resort-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,18,15,.96),rgba(23,18,15,.62) 26%,transparent 65%)}
+.resort-cover .resort-lockup{align-self:end;z-index:1}
+#case .resort-visual{aspect-ratio:2/1}
+.resort-gallery,.resort-ads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.25rem}
+.resort-gallery figure,.resort-ads figure{margin:0;min-width:0}
+.resort-gallery figure:first-child{grid-column:1/-1}
+.resort-gallery img,.resort-ad img{display:block;width:100%;height:auto;aspect-ratio:1.35;object-fit:cover}
+.resort-gallery figure:first-child img{aspect-ratio:2;object-position:center 56%}
+.resort-gallery figcaption,.resort-ads figcaption{font-size:.86rem;margin-top:.45rem}
+.resort-ad{border:1px solid var(--line);background:var(--ivory);overflow:hidden}
+.resort-ad-head,.resort-ad-body{padding:.65rem .85rem}
+.resort-ad-head{border-bottom:1px solid var(--line);font-size:.78rem}
+.resort-ad-body b{display:block;font-family:var(--serif);font-size:1.1rem}
+.resort-ad-body p{font-size:.85rem;margin:.3rem 0}
+.resort-ad-body small{display:block;margin-top:.45rem;color:var(--champ-ink)}
+.resort-ad .resort-search-title{color:#1a4fa0}
+.resort-frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.resort-frames img{aspect-ratio:.9}
+.resort-frames span{display:block;padding:.35rem .15rem;text-align:center;font-size:.7rem}
+@media(max-width:520px){
+  #case .resort-visual{aspect-ratio:1.25;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  #case .resort-lockup{padding:1rem 1.15rem}
+  #case .resort-lockup b{max-width:none;margin:.25em 0}
+  .resort-ads{grid-template-columns:1fr}
+}
+
 /* approach */
 .band{background:var(--black);color:var(--on-dark)}
 .band .lede{color:var(--mute-dark)}
@@ -432,7 +466,7 @@ th{font:400 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;colo
   <section id="projects"><div class="wrap">
     <p class="eyebrow">Selected work</p>
     <h2>My <em>projects</em></h2>
-    <p class="lede">My featured project is Golden Mess, a real creative brand that I’m developing independently. Below it are two concept exercises for fictional businesses. Those are practice work, with no real clients and no real results.</p>
+    <p class="lede">My featured project is Golden Mess, a real creative brand that I’m developing independently. Below it are three concept exercises for fictional businesses. Those are practice work, with no real clients and no real results.</p>
     <div class="featured"><div class="sub-h"><h3>Featured project</h3><span>Real · independent · ongoing</span></div><div id="real"></div></div>
     <div class="concepts"><div class="sub-h"><h3>Concept exercises</h3><span>Fictional businesses · practice work</span></div><div class="list" id="cards"></div></div>
   </div></section>
@@ -556,6 +590,30 @@ const PROJECTS = [
     {h:"About the project", p:"Golden Mess is an independent creative brand project that I’m developing alongside my studies. It gives me a real setting to practise branding, audience research, visual identity, creative direction and digital marketing, and to learn from the work as it grows."},
     {h:"Skills I’m developing", v:"tiles", list:["Brand development: shaping how a brand looks, sounds and feels.","Audience research: learning about the people a brand is for.","Visual identity: building a consistent look across everything the brand makes.","Creative direction: guiding ideas so the whole project feels connected.","Digital marketing: planning how a brand shows up online."]},
     {h:"Status", p:"Ongoing and in development. I’ll add more here when the project is ready to be shared."}
+   ]},
+ { id:"zanzibar-resort", title:"A Slower Kind of Escape", sub:"Zanzibar Resort · Paid Media & Hospitality Branding", badge:"Fictional Concept Exercise", tint:"#E9DFD0", photo:"",
+   blurb:"A luxury hospitality campaign concept for a fictional Zanzibar retreat, from Instagram discovery to a stay enquiry.",
+   tags:["Paid Advertising","Hospitality Branding","Audience Targeting","Creative Strategy"],
+   lead:"A campaign concept for an imagined boutique retreat on the Zanzibar coast, built around private villas, open-air wellness and seasonal dining.",
+   notice:"Fictional concept exercise. The resort, campaign and ad mockups are fictional. There was no client, no advertising ran, and no bookings, results or performance figures are claimed. The imagery is generated for the concept.",
+   sections:[
+    {h:"The brief", p:"Develop a boutique hospitality brand that makes privacy and time outdoors feel worth travelling for. The proposed campaign objective is qualified stay enquiries."},
+    {h:"Audience and message", v:"tiles", p:"I’d test two UK audience hypotheses in separate ad sets, keeping geography and the call to action consistent.", list:[
+      "Couples planning a premium escape: Lead with private pools, spacious terraces and time together.",
+      "Wellness and design-led travellers: Lead with open-air rituals, natural materials and seasonal food."
+    ]},
+    {h:"Brand and campaign concept", v:"resort-gallery", p:"“Stay close to nature.” The creative moves from a coastal villa to a shaded bathing terrace, a quiet morning ritual and dinner in the open air. The concept proposes passive shade, durable materials and seasonal menus. Any environmental or sourcing claims would need evidence before use in a real campaign."},
+    {h:"Campaign in practice", v:"resort-ads", p:"Paid social introduces the experience, Search answers a specific travel query, and the landing page gives visitors a clear path to enquire."},
+    {h:"Channel strategy", v:"tiles", list:[
+      "Discovery: Run separate Instagram Reel variants led by the villa or the wellness experience. Both use ‘Explore the stay’.",
+      "Consideration: Use the Stay, Restore, Dine carousel for visitors and social engagers where consent and audience size permit. Organic photo essays and short videos extend each theme.",
+      "High intent: Start with tightly grouped Google Search terms such as ‘boutique resort Zanzibar’ and ‘luxury wellness retreat Zanzibar’. Review search terms and exclude irrelevant queries such as jobs or day passes."
+    ]},
+    {h:"Test and measurement plan", v:"tiles", p:"In a real launch I’d compare the bungalow-led and wellness-led openings within each audience while holding the offer and call to action constant.", list:[
+      "Attribution: Tag campaigns and placements so landing visits, enquiry starts and completed enquiries can be traced to their source.",
+      "Lead quality: Review completed enquiries by campaign, with qualification based on dates, party size and fit for the stay.",
+      "Decision: Use completed enquiries and lead quality to guide spend. Use landing visits and enquiry starts to diagnose where interest drops away."
+    ]}
    ]}
 ];
 
@@ -594,6 +652,53 @@ const phone = (i, cls = "") => `
     <div class="ft">${IC}${bookmark}</div>
     <p class="insta-caption">${postCaptions[i]}</p>
   </div></div>`;
+const resortScenes = {
+  villa:["villa", "A timber and pale stone villa with a private infinity pool overlooking turquoise water."],
+  bath:["bath", "A sculptural outdoor bathtub on a timber terrace surrounded by tropical planting."],
+  wellness:["wellness", "An open-air wellness pavilion with timber screens and cream linens."],
+  dining:["dining", "A seasonal meal served on ceramics in an open-air coastal restaurant."]
+};
+function resortImage(scene) {
+  const [file, alt] = resortScenes[scene];
+  return `<img src="images/zanzibar-${file}.webp" width="620" height="620" loading="lazy" decoding="async" alt="${alt}">`;
+}
+function resortVisual(cover = false) {
+  return `<div class="vis resort-visual${cover ? " resort-cover" : ""}">${resortImage("villa")}
+    <div class="resort-lockup"><small>Zanzibar · Indian Ocean</small><b>A Slower Kind of Escape</b><em>Stay close to nature.</em></div>
+  </div>`;
+}
+function resortGallery() {
+  return `<div class="resort-gallery">
+    <figure>${resortImage("bath")}<figcaption>Private bathing terrace</figcaption></figure>
+    <figure>${resortImage("wellness")}<figcaption>Open-air wellness pavilion</figcaption></figure>
+    <figure>${resortImage("dining")}<figcaption>Seasonal coastal dining</figcaption></figure>
+  </div>`;
+}
+function resortAds() {
+  const frames = (scenes, labels) => `<div class="resort-frames">${scenes.map((scene,i) => `<div>${resortImage(scene)}<span>${labels[i]}</span></div>`).join("")}</div>`;
+  return `<div class="resort-ads">
+    <figure><div class="resort-ad">
+      <div class="resort-ad-head"><b>Zanzibar Retreat</b> · Sponsored</div>
+      ${frames(["villa","wellness","dining"], ["0–5 s","5–10 s","10–15 s"])}
+      <div class="resort-ad-body"><b>Stay close to nature.</b><small>Explore the stay →</small></div>
+    </div><figcaption>Instagram Reel storyboard · discovery</figcaption></figure>
+    <figure><div class="resort-ad">
+      <div class="resort-ad-head"><b>Zanzibar Retreat</b> · Sponsored</div>
+      ${frames(["bath","wellness","dining"], ["Stay","Restore","Dine"])}
+      <div class="resort-ad-body"><b>Make time for Zanzibar.</b><small>Explore the stay →</small></div>
+    </div><figcaption>Instagram carousel preview · consideration</figcaption></figure>
+    <figure><div class="resort-ad">
+      <div class="resort-ad-head"><b>Sponsored</b> · zanzibarretreat.example</div>
+      <div class="resort-ad-body"><b class="resort-search-title">Boutique Zanzibar Retreat | Private Villas on the Coast</b><p>Oceanfront villas, open-air wellness and seasonal dining. Enquire about a stay.</p><small>Explore the Villas · Wellness &amp; Dining</small></div>
+    </div><figcaption>Google Search ad mockup · high intent</figcaption></figure>
+    <figure><div class="resort-ad">
+      <div class="resort-ad-head"><b>Zanzibar Retreat</b> · Villas &nbsp; Wellness &nbsp; Dining</div>
+      ${resortImage("villa")}
+      <div class="resort-ad-body"><b>A Slower Kind of Escape</b><p>Private villas, open-air wellness and seasonal dining on the Zanzibar coast.</p><small>Enquire about a stay →</small></div>
+    </div><figcaption>Landing-page preview · enquiry</figcaption></figure>
+  </div>`;
+}
+
 const MOCK = {
   "golden-mess": () => `<div class="stage v-gm"><div class="gm"><div><b>Golden<br><em>Mess</em></b><i></i><small>Brand in development</small></div></div></div>`,
   "social-campaign": () => `<div class="stage v-soc">${phone(0,"p1")}${phone(1,"p2")}${phone(2,"p3")}</div>`,
@@ -650,6 +755,7 @@ const casePhotos = {
   ]
 };
 function cardVisual(project) {
+  if (project.id === "zanzibar-resort") return resortVisual(true);
   const photos = casePhotos[project.id];
   if (!photos) return vis(project);
   const [[file, alt]] = photos;
@@ -666,7 +772,7 @@ const PH_MAIL = /example\.com|your\.email/i.test(SITE.email), PH_LI = /your-prof
 $("#mailText").textContent = PH_MAIL ? "Your email address goes here" : SITE.email;
 [["#mail", PH_MAIL, "mailto:" + SITE.email], ["#li", PH_LI, SITE.linkedin]].forEach(([id, ph, url]) => { const a = $(id); if (ph) { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); } else a.href = url; });
 $("#phnote").hidden = !(PH_MAIL || PH_LI);
-$("#foot").textContent = "© " + new Date().getFullYear() + " " + SITE.name + ". Golden Mess is my real, ongoing creative brand project. Maple & Moss Café and Fernhill Plant Studio are fictional concept exercises.";
+$("#foot").textContent = "© " + new Date().getFullYear() + " " + SITE.name + ". Golden Mess is my real, ongoing creative brand project. Maple & Moss Café, Fernhill Plant Studio and the Zanzibar resort are fictional concept exercises.";
 
 /* approach steps */
 $("#tabs").innerHTML = SITE.approach.map((a, i) => `<button type="button" aria-pressed="${i === 0}" data-i="${i}"><i></i>${a.n}</button>`).join("");
@@ -682,6 +788,7 @@ showStep(0);
 
 /* case study pages */
 function caseVisual(project) {
+  if (project.id === "zanzibar-resort") return `<div class="rv">${resortVisual()}</div>`;
   const photos = casePhotos[project.id];
   if (!photos) return `<div class="rv">${vis(project)}</div>`;
   const [scene, detail] = photos.map(([file, alt], i) => `
@@ -692,7 +799,7 @@ function caseVisual(project) {
 }
 
 function renderCase(c) {
-  const next = PROJECTS[(PROJECTS.indexOf(c) + 1) % PROJECTS.length];
+  const next = c.real ? PROJECTS[0] : PROJECTS[(PROJECTS.indexOf(c) + 1) % PROJECTS.length];
   const li = s => s.list ? `<ul class="pl">${s.list.map(x => `<li>${x}</li>`).join("")}</ul>` : "";
   const sec = s => {
     const v = s.v || "";
@@ -703,6 +810,8 @@ function renderCase(c) {
     else if (v === "serp") { const ttl = (s.p.match(/“(.*)”/) || [, ""])[1]; b += `<div class="serp"><small>fernhillplants.example › guides</small><h4>${ttl}</h4><p>${s.cards[0].x}</p></div><div class="pagem"><small>${s.cards[1].t}</small><h3>${s.cards[1].x}</h3></div>`; }
     else if (v === "sitemap") b += `<div class="tree"><div class="box home">Home</div><div class="kids"><div class="box">Shop<div class="tg"><i>Easy-care</i><i>Pet-safe</i><i>Low-light</i></div></div><div class="box">Guides</div><div class="box">About and contact</div></div></div>` + li(s);
     else if (v === "pal") b += `<div class="pal">${c.pal.map(([n, h]) => `<div><i style="background:${h}"></i><span>${n}<em>${h}</em></span></div>`).join("")}</div>`;
+    else if (v === "resort-gallery") b += resortGallery();
+    else if (v === "resort-ads") b += resortAds();
     else b += li(s);
     return `<section class="cs"><h2>${s.h}</h2><div class="body">${b}</div></section>`;
   };
