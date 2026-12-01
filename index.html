@@ -184,18 +184,15 @@ h2+.lede{margin-top:1.25rem}
 .featured .chips li{border-color:#6a5a45}
 .featured .go{color:var(--champ-dark)}
 .featured .vis{aspect-ratio:4/3}
+.featured .golden-mess-card{background:linear-gradient(130deg,#fff8ed,#f2dfcd);color:var(--espresso);border:1px solid #e4c5a8}
+.featured .golden-mess-card .sub{color:var(--mute)}
+.featured .golden-mess-card .badge{background:#f1dcc1;border-color:#d7b68c;color:var(--champ-ink)}
+.featured .golden-mess-card .chips li{border-color:#d3ad85}
+.featured .golden-mess-card .go{color:var(--champ-ink)}
+.featured .golden-mess-card:focus-within .vis{outline-color:var(--champ-ink)}
 .concepts{margin-top:clamp(4.5rem,9vw,7rem)}
 .concepts .list{margin-top:3rem}
 .badge.live{background:var(--champ-dark);border-color:var(--champ-dark);color:var(--black)}
-.v-gm{background:radial-gradient(120% 90% at 50% 40%,#2a211b,#13100E)}
-.gm{position:absolute;inset:8%;display:grid;place-items:center;text-align:center;border:1px solid rgba(210,184,143,.45);translate:0 0!important}
-.gm::before{content:"";position:absolute;inset:3.5em;border:1px solid rgba(210,184,143,.18)}
-.gm b{display:block;font:500 11em/.95 var(--serif);letter-spacing:-.01em;color:#EFE7DB}
-.gm b em{font-style:italic;color:#D2B88F}
-.gm i{display:block;width:8em;height:1px;background:#C3A57A;margin:3em auto 2.4em;transform-origin:center;scale:0 1;transition:scale 1.4s .5s cubic-bezier(.2,.7,.2,1)}
-.in .gm i{scale:1 1}
-.gm small{display:block;font:400 2em var(--sans);letter-spacing:.38em;text-transform:uppercase;color:#B9AB9B}
-@container (max-width:560px){.v-gm .stage{font-size:1.6cqw}}
 .vis{container-type:inline-size;position:relative;aspect-ratio:5/4;overflow:hidden;background:var(--t1);transition:box-shadow .5s,transform .6s}
 .proj:hover .vis{box-shadow:0 2rem 3.5rem -1.8rem var(--shadow)}
 .vis img{width:100%;height:100%;object-fit:cover}
@@ -351,6 +348,21 @@ footer b{font:600 1.5rem var(--serif);color:var(--on-dark)}
 .case h1{font-size:clamp(2.8rem,8vw,6rem);margin-bottom:1.25rem;letter-spacing:-.02em}
 .lead{font:500 clamp(1.3rem,2.4vw,1.7rem)/1.35 var(--serif);color:var(--mute);max-width:42rem}
 .notice{border:1px solid var(--champ);background:var(--cream);padding:1.1rem 1.4rem;margin:2rem 0 2.75rem;max-width:46rem;font-size:.98rem}
+.case:has(.golden-mess-editorial){padding-block:clamp(1.75rem,4vw,3rem) clamp(2.5rem,5vw,4rem)}
+.golden-mess-editorial .back{margin-bottom:1rem}
+.golden-mess-editorial h1{margin-bottom:.75rem}
+.golden-mess-editorial .notice{margin:1rem 0 1.4rem;padding:.85rem 1.1rem;background:#f6e8dc;border-color:#dab3a7}
+.golden-mess-editorial .golden-mess-case{aspect-ratio:1.55}
+.golden-mess-editorial .cs{margin-top:1.65rem;padding-block:1.65rem 0;gap:.65rem 2.5rem;border-top-color:#ddc1ad}
+.golden-mess-editorial .tile{background:#fbf2e8}
+.golden-mess-editorial .next{margin-top:2rem;padding-top:1.35rem;border-top-color:#ddc1ad}
+@media(min-width:860px){
+  .golden-mess-editorial .cs{grid-template-columns:1fr 2.15fr}
+  .golden-mess-editorial .tiles{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:0}
+  .golden-mess-editorial .tile{grid-column:span 2}
+  .golden-mess-editorial .tile:nth-last-child(-n+2){grid-column:span 3}
+}
+@media(max-width:560px){.golden-mess-editorial .golden-mess-case{aspect-ratio:1.23}}
 .case-visual{display:grid;grid-template-columns:1.7fr 1fr;grid-template-areas:"scene detail" "mock mock";gap:.65rem}
 .case-visual .vis{grid-area:mock}
 .case-photo{margin:0;position:relative;overflow:hidden;aspect-ratio:1.45;background:var(--cream)}
@@ -581,7 +593,7 @@ const PROJECTS = [
     {h:"Joining it up", v:"tiles", list:["Email: a welcome email with a plant-care checklist for new subscribers.","Social: short care tips that point to the guides.","Local: a complete business profile for the pop-up dates."]},
     {h:"How I’d measure it", v:"tiles", p:"No results are claimed. In a real project I’d review monthly:", list:["Search impressions and clicks: by page.","Rankings: for the main themes.","Email sign-ups: from guide pages."]}
    ]},
- { id:"golden-mess", real:true, title:"Golden Mess", sub:"Personal Branding & Digital Marketing Project", badge:"Real Project · In Development", tint:"#17120F", photo:"",
+ { id:"golden-mess", real:true, title:"Golden Mess", sub:"Personal Branding & Digital Marketing Project", badge:"Real Project · In Development", tint:"#F1DCC1", photo:"",
    blurb:"A real creative brand that I’m developing independently. It is an ongoing project where I practise brand development, audience research, visual identity, creative direction and digital marketing.",
    tags:["Brand Development","Audience Research","Visual Identity","Creative Direction","Digital Marketing"],
    lead:"Golden Mess is my real, independently developed creative brand project. It lets me apply what I’m learning and build my skills through real-world practice.",
@@ -700,7 +712,7 @@ function resortAds() {
 }
 
 const MOCK = {
-  "golden-mess": () => `<div class="stage v-gm"><div class="gm"><div><b>Golden<br><em>Mess</em></b><i></i><small>Brand in development</small></div></div></div>`,
+  "golden-mess": (cls) => `<img src="images/golden-mess-champagne-atelier${cls === "golden-mess-case" ? "-case" : ""}.webp" width="1374" height="1100" alt="" loading="lazy" decoding="async">`,
   "social-campaign": () => `<div class="stage v-soc">${phone(0,"p1")}${phone(1,"p2")}${phone(2,"p3")}</div>`,
   "seo-strategy": () => `<div class="stage v-seo">
     <div class="bw w1">
@@ -728,10 +740,11 @@ const MOCK = {
   </div>`
 };
 const visualDescriptions = {
+  "golden-mess": "Golden Mess, brand in development. An illustrative Champagne Atelier stationery composition with an ivory serif wordmark card, a dusty rose card with fine gold arches, fine foil rules and layered vellum.",
   "social-campaign": "Instagram campaign mockups for The Slow Hour, featuring a flat white and open book on a window-lit café table.",
   "seo-strategy": "Search preview for low-light houseplants and a Fernhill Plant Studio shop mockup with photographs and care notes for ZZ plant, snake plant and golden pothos."
 };
-const vis = (p, cls = "") => `<div class="vis ${cls}" style="--t1:${p.tint}" role="img" aria-label="${visualDescriptions[p.id] || `Preview of the ${p.title} concept exercise`}">${p.photo ? `<img src="${p.photo}" alt="" loading="lazy">` : MOCK[p.id]()}</div>`;
+const vis = (p, cls = "") => `<div class="vis ${cls}" style="--t1:${p.tint}" role="img" aria-label="${visualDescriptions[p.id] || `Preview of the ${p.title} concept exercise`}">${p.photo ? `<img src="${p.photo}" alt="" loading="lazy">` : MOCK[p.id](cls)}</div>`;
 
 /* home page */
 $("#who").textContent = SITE.who;
@@ -764,7 +777,7 @@ function cardVisual(project) {
     ${vis(project)}
   </div>`;
 }
-const card = p => `<article class="proj rv">${cardVisual(p)}<div class="info"><span class="badge ${p.real ? "live" : ""}">${p.badge}</span><h3><a href="#${p.id}">${p.title}</a></h3><p class="sub">${p.sub}</p><p>${p.blurb}</p><ul class="chips">${p.tags.map(t => `<li>${t}</li>`).join("")}</ul><span class="go">Read the case study</span></div></article>`;
+const card = p => `<article class="proj rv${p.id === "golden-mess" ? " golden-mess-card" : ""}">${cardVisual(p)}<div class="info"><span class="badge ${p.real ? "live" : ""}">${p.badge}</span><h3><a href="#${p.id}">${p.title}</a></h3><p class="sub">${p.sub}</p><p>${p.blurb}</p><ul class="chips">${p.tags.map(t => `<li>${t}</li>`).join("")}</ul><span class="go">Read the case study</span></div></article>`;
 $("#cards").innerHTML = PROJECTS.filter(p => !p.real).map(card).join("");
 $("#real").innerHTML = PROJECTS.filter(p => p.real).map(card).join("");
 $("#contactText").textContent = SITE.contact;
@@ -788,6 +801,7 @@ showStep(0);
 
 /* case study pages */
 function caseVisual(project) {
+  if (project.id === "golden-mess") return `<div class="rv">${vis(project, "golden-mess-case")}</div>`;
   if (project.id === "zanzibar-resort") return `<div class="rv">${resortVisual()}</div>`;
   const photos = casePhotos[project.id];
   if (!photos) return `<div class="rv">${vis(project)}</div>`;
@@ -815,7 +829,7 @@ function renderCase(c) {
     else b += li(s);
     return `<section class="cs"><h2>${s.h}</h2><div class="body">${b}</div></section>`;
   };
-  $("#case").innerHTML = `<div class="wrap"><a class="back" href="#projects">← Back to projects</a><br><span class="badge ${c.real ? "live" : ""}">${c.badge}</span><p class="eyebrow">${c.sub}</p><h1 style="margin-top:.6rem">${c.title}</h1><p class="lead">${c.lead}</p><div class="notice">${c.notice}</div>${caseVisual(c)}${c.sections.map(sec).join("")}<div class="next"><a class="btn ghost" href="#${next.id}">Next: ${next.title} ${ARROW}</a><a class="btn" href="#contact">Get in touch ${ARROW}</a></div></div>`;
+  $("#case").innerHTML = `<div class="wrap${c.id === "golden-mess" ? " golden-mess-editorial" : ""}"><a class="back" href="#projects">← Back to projects</a><br><span class="badge ${c.real ? "live" : ""}">${c.badge}</span><p class="eyebrow">${c.sub}</p><h1 style="margin-top:.6rem">${c.title}</h1><p class="lead">${c.lead}</p><div class="notice">${c.notice}</div>${caseVisual(c)}${c.sections.map(sec).join("")}<div class="next"><a class="btn ghost" href="#${next.id}">Next: ${next.title} ${ARROW}</a><a class="btn" href="#contact">Get in touch ${ARROW}</a></div></div>`;
   document.title = c.title + " | " + SITE.name;
   reveal($("#case"));
 }
