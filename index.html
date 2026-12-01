@@ -270,6 +270,18 @@ h2+.lede{margin-top:1.25rem}
   .w2{left:5%;top:42%;width:90%;height:53%}
 }
 
+.card-visual{display:grid;grid-template-rows:42% 58%}
+.card-visual>.vis{aspect-ratio:auto}
+.card-visual>img{display:block;min-height:0;object-position:center 68%}
+.card-visual .stage.v-soc{font-size:.78cqw}
+.card-visual .v-soc .p1{left:16%;top:10%;rotate:-5deg}
+.card-visual .v-soc .p2{left:40%;top:6%}
+.card-visual .v-soc .p3{display:block;left:64%;top:10%;rotate:5deg}
+.card-visual .stage.v-seo{font-size:.85cqw}
+.card-visual .w1{left:4%;top:13%;width:44%;height:72%}
+.card-visual .w2{left:50%;top:13%;width:46%;height:72%}
+.card-visual .tiles3 img{aspect-ratio:1.65}
+
 /* approach */
 .band{background:var(--black);color:var(--on-dark)}
 .band .lede{color:var(--mute-dark)}
@@ -627,7 +639,26 @@ $("#aboutText").innerHTML = SITE.about.map((t, i) => `<p class="${i ? "" : "big"
 $("#quote").innerHTML = SITE.quote;
 $("#done").innerHTML = SITE.done.map(s => `<div class="row"><div><h4>${s.n}</h4><p>${s.d}</p></div><div class="tags">${s.u.map(id => `<a href="#${id}">${label[id]}</a>`).join("")}${s.extra ? `<span>${s.extra}</span>` : ""}</div></div>`).join("");
 $("#learn").innerHTML = SITE.learn.map(s => `<div class="row"><div><h4>${s.n}</h4><p>${s.d}</p></div></div>`).join("");
-const card = p => `<article class="proj rv">${vis(p)}<div class="info"><span class="badge ${p.real ? "live" : ""}">${p.badge}</span><h3><a href="#${p.id}">${p.title}</a></h3><p class="sub">${p.sub}</p><p>${p.blurb}</p><ul class="chips">${p.tags.map(t => `<li>${t}</li>`).join("")}</ul><span class="go">Read the case study</span></div></article>`;
+const casePhotos = {
+  "social-campaign": [
+    ["maple-cafe-interior", "An open book and a coffee on a wooden table beside the café window."],
+    ["maple-flat-white-pour", "A barista pours steamed milk into a ceramic cup at the café counter."]
+  ],
+  "seo-strategy": [
+    ["fernhill-shop-interior", "Potted houseplants on wooden displays in a light-filled plant shop."],
+    ["fernhill-monstera-detail", "A mature monstera and smaller plants in ceramic pots on a stone table."]
+  ]
+};
+function cardVisual(project) {
+  const photos = casePhotos[project.id];
+  if (!photos) return vis(project);
+  const [[file, alt]] = photos;
+  return `<div class="vis card-visual" style="--t1:${project.tint}">
+    <img src="images/${file}.webp" width="620" height="620" loading="lazy" decoding="async" alt="${alt}">
+    ${vis(project)}
+  </div>`;
+}
+const card = p => `<article class="proj rv">${cardVisual(p)}<div class="info"><span class="badge ${p.real ? "live" : ""}">${p.badge}</span><h3><a href="#${p.id}">${p.title}</a></h3><p class="sub">${p.sub}</p><p>${p.blurb}</p><ul class="chips">${p.tags.map(t => `<li>${t}</li>`).join("")}</ul><span class="go">Read the case study</span></div></article>`;
 $("#cards").innerHTML = PROJECTS.filter(p => !p.real).map(card).join("");
 $("#real").innerHTML = PROJECTS.filter(p => p.real).map(card).join("");
 $("#contactText").textContent = SITE.contact;
@@ -650,16 +681,6 @@ $("#tabs").addEventListener("click", e => { const b = e.target.closest("button")
 showStep(0);
 
 /* case study pages */
-const casePhotos = {
-  "social-campaign": [
-    ["maple-cafe-interior", "An open book and a coffee on a wooden table beside the café window."],
-    ["maple-flat-white-pour", "A barista pours steamed milk into a ceramic cup at the café counter."]
-  ],
-  "seo-strategy": [
-    ["fernhill-shop-interior", "Potted houseplants on wooden displays in a light-filled plant shop."],
-    ["fernhill-monstera-detail", "A mature monstera and smaller plants in ceramic pots on a stone table."]
-  ]
-};
 function caseVisual(project) {
   const photos = casePhotos[project.id];
   if (!photos) return `<div class="rv">${vis(project)}</div>`;
