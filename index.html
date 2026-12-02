@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Evelina | Digital Marketing Portfolio</title>
-<meta name="description" content="Portfolio of Evelina, a Level 2 Digital Marketing student in London: a real brand project in development and three fictional concept exercises in social media, SEO and paid advertising.">
+<meta name="description" content="Portfolio of Evelina, a Level 2 Digital Marketing student in London: five projects spanning brand development, botanical skincare e-commerce, social media, SEO and paid advertising.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F7F2EB">
 <meta name="twitter:card" content="summary">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Evelina | Digital Marketing Portfolio">
-<meta property="og:description" content="A real brand project in development and three fictional concept exercises in social media, SEO and paid advertising, by a Level 2 Digital Marketing student in London.">
+<meta property="og:description" content="Five digital marketing projects by Evelina, including an interactive botanical skincare storefront, an independent brand in development, and concepts for social media, SEO and paid advertising.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2313100E'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='%23C3A57A'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,6 +154,20 @@ nav a.nav-cta:hover{background:var(--espresso);border-color:var(--espresso);colo
 .grp.learn{border:1px dashed var(--taupe);padding:clamp(1.5rem,3vw,2.25rem);align-self:start;background:rgba(247,242,235,.55)}
 .grp.learn .row:first-of-type{border-top:0}
 
+/* ZURÉA case study */
+.vis.zurea-cover{aspect-ratio:16/9;background:var(--cream)}
+.zurea-cover.zurea-card{aspect-ratio:5/4}
+.zurea-cover img{width:100%;height:100%;object-fit:cover;object-position:center}
+.zurea-live{margin:-1.35rem 0 2rem}
+.zurea-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .85rem;margin-top:1.25rem}
+.zurea-gallery figure{margin:0;min-width:0}
+.zurea-gallery img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--cream)}
+.zurea-gallery figcaption{font-size:.86rem;line-height:1.45;margin-top:.45rem}
+.zurea-identity figure:first-child{grid-column:1/-1}
+.zurea-identity img{aspect-ratio:4/3;object-fit:cover}
+.zurea-identity figure:first-child img{aspect-ratio:2;object-fit:contain}
+@media(min-width:560px){.zurea-gallery:not(.zurea-identity){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1080px){.zurea-gallery:not(.zurea-identity){grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* projects */
 .list{display:grid;gap:clamp(4rem,9vw,7rem);margin-top:3.5rem}
 .proj{position:relative;display:grid;gap:1.75rem 4rem;align-items:center}
@@ -370,7 +384,6 @@ footer b{font:600 1.5rem var(--serif);color:var(--on-dark)}
   .golden-mess-editorial .cs{grid-template-columns:1fr 2.15fr}
   .golden-mess-editorial .tiles{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:0}
   .golden-mess-editorial .tile{grid-column:span 2}
-  .golden-mess-editorial .tile:nth-last-child(-n+2){grid-column:span 3}
 }
 @media(max-width:560px){.golden-mess-editorial .golden-mess-case{aspect-ratio:1.23}}
 .case-visual{display:grid;grid-template-columns:1.7fr 1fr;grid-template-areas:"scene detail" "mock mock";gap:.65rem}
@@ -437,6 +450,133 @@ th{font:400 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;colo
 .next{margin-top:4.5rem;padding-top:2.25rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;translate:none}.stage>*{translate:none}}
+
+/* Golden Mess project palette */
+.golden-mess-card,.case:has(.golden-mess-editorial){
+  --gm-ink:#ddd0bf;
+  --gm-panel:#ede4d7;
+  --gm-ivory:var(--espresso);
+  --gm-muted:#514438;
+  --gm-gold:#705431;
+  --gm-border:#af9980;
+}
+.featured .golden-mess-card{
+  background:var(--gm-ink);color:var(--gm-ivory);
+  border:1px solid var(--gm-border);
+  padding:clamp(1.4rem,3.8vw,3.4rem);
+}
+.featured .golden-mess-card h3{font-size:clamp(2.9rem,5vw,4.75rem)}
+.featured .golden-mess-card .sub{color:var(--gm-muted)}
+.featured .golden-mess-card .badge,.golden-mess-editorial .badge.live{
+  background:transparent;border-color:var(--gm-border);color:var(--gm-gold);
+}
+.featured .golden-mess-card .chips li{border-color:var(--gm-border)}
+.featured .golden-mess-card .go,.golden-mess-editorial .back,.golden-mess-editorial .eyebrow{
+  color:var(--gm-gold);
+}
+.featured .golden-mess-card:focus-within .vis,.golden-mess-editorial :focus-visible{
+  outline-color:var(--gm-gold);
+}
+.golden-mess-card .vis,.golden-mess-editorial .golden-mess-case{
+  border:1px solid var(--gm-border);
+}
+.case:has(.golden-mess-editorial){
+  background:var(--gm-ink);color:var(--gm-ivory);
+}
+.golden-mess-editorial .lead{color:var(--gm-muted)}
+.golden-mess-editorial .notice,.golden-mess-editorial .tile{
+  background:var(--gm-panel);border-color:var(--gm-border);
+}
+.golden-mess-editorial .tile:hover{background:#f0e9df}
+.golden-mess-editorial .cs,.golden-mess-editorial .next,.golden-mess-editorial .tiles{
+  border-color:var(--gm-border);
+}
+.golden-mess-editorial .tiles{background:var(--gm-border)}
+.golden-mess-editorial .tile b{color:var(--gm-gold)}
+.golden-mess-editorial .next .btn{
+  background:var(--gm-gold);border-color:var(--gm-gold);color:#fff8ee;
+}
+.golden-mess-editorial .next .btn.ghost{
+  background:transparent;border-color:var(--gm-border);color:var(--gm-ivory);
+}
+.golden-mess-editorial .next .btn:hover{background:var(--espresso);color:var(--ivory)}
+
+.golden-mess-editorial .golden-mess-teaser{
+  display:grid;
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  align-items:center;
+  border:1px solid var(--gm-border);
+  background:linear-gradient(115deg,#efe5d5,#e6d7c1);
+  margin:1.25rem 0 1.7rem;
+}
+.gm-teaser-copy{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  gap:.85rem;
+  padding:clamp(1.5rem,4vw,3.5rem);
+}
+.gm-teaser-copy::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:clamp(10rem,20vw,18rem);
+  aspect-ratio:1;
+  inset:auto -4.5rem -7rem auto;
+  border:1px solid #ad905f;
+  border-radius:50%;
+  box-shadow:0 0 0 8px #e9ddcc,0 0 0 9px #b49a72,0 0 0 16px #e9ddcc,0 0 0 17px #c5ad86;
+  pointer-events:none;
+}
+.gm-teaser-copy::after{
+  content:"";
+  display:block;
+  width:clamp(3.5rem,10vw,6.5rem);
+  height:1px;
+  margin-top:.35rem;
+  background:linear-gradient(90deg,#8e713e,#c6a66b,#a4854d);
+}
+.golden-mess-editorial .golden-mess-teaser h2{
+  margin:0;
+  font-size:clamp(2.25rem,4.5vw,4.2rem);
+  line-height:.97;
+}
+.golden-mess-teaser h2 em{display:block;color:var(--gm-gold);font-weight:500}
+.gm-teaser-copy p{margin:0;color:var(--gm-muted)}
+.golden-mess-teaser .golden-mess-case{
+  aspect-ratio:1.25;
+  border:0;
+  border-left:1px solid var(--gm-border);
+}
+@media(max-width:760px){
+  .golden-mess-editorial .golden-mess-teaser{grid-template-columns:1fr}
+  .golden-mess-teaser .golden-mess-case{border:0;border-top:1px solid var(--gm-border)}
+}
+
+.gm-teaser-copy::after{
+  background:linear-gradient(95deg,#8e713e 15%,#c6a66b 39%,#fff5da 50%,#a4854d 66%);
+  background-size:250% 100%;
+  animation:gm-foil-shimmer 2.6s ease-out .35s 1 both;
+}
+@keyframes gm-foil-shimmer{from{background-position:100% 0}to{background-position:0 0}}
+.gm-stationery{grid-column:1/-1;border-top:1px solid var(--gm-border)}
+.gm-stationery summary{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  min-height:3rem;padding:.8rem clamp(1.5rem,4vw,3.5rem);
+  color:var(--gm-gold);cursor:pointer;font-weight:500;list-style:none;
+}
+.gm-stationery summary::-webkit-details-marker{display:none}
+.gm-stationery summary::after{content:"+";font-size:1.4rem;line-height:1}
+.gm-stationery[open] summary::after{content:"−"}
+.gm-stationery summary:hover{background:#f2e9dc}
+.gm-stationery-detail{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;
+  gap:1rem 2rem;padding:0 clamp(1.5rem,4vw,3.5rem) 1.5rem;
+}
+.gm-stationery-detail img{display:block;width:100%;height:auto;border:1px solid var(--gm-border)}
+.gm-stationery-detail p{max-width:28ch;margin:0;color:var(--gm-muted)}
+@media(max-width:760px){.gm-stationery-detail{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -494,7 +634,7 @@ th{font:400 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;colo
     <h2>What I’ve practised, and <em>what I’m building.</em></h2>
     <p class="lede">I’ve separated what I’ve already put into practice from what I’m still learning. Tags link to the project where I used each skill.</p>
     <div class="skills">
-      <div class="grp done"><h3>Practised in my projects</h3><p>Applied in my own project and in concept exercises.</p><div id="done"></div></div>
+      <div class="grp done"><h3>Practised in my projects</h3><p>Applied across brand development, website design and marketing concept exercises.</p><div id="done"></div></div>
       <div class="grp learn"><h3>Learning right now</h3><p>Part of my course and independent study.</p><div id="learn"></div></div>
     </div>
   </div></section>
@@ -502,7 +642,7 @@ th{font:400 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;colo
   <section id="projects"><div class="wrap">
     <p class="eyebrow">Selected work</p>
     <h2>My <em>projects</em></h2>
-    <p class="lede">My featured project is Golden Mess, a real creative brand that I’m developing independently. Below it are three concept exercises for fictional businesses. Those are practice work, with no real clients and no real results.</p>
+    <p class="lede">Explore five projects. Golden Mess is my independent creative brand in development. The four concept exercises include ZURÉA, a botanical skincare storefront, alongside social media, SEO and paid advertising projects.</p>
     <div class="featured"><div class="sub-h"><h3>Featured project</h3><span>Real · independent · ongoing</span></div><div id="real"></div></div>
     <div class="concepts"><div class="sub-h"><h3>Concept exercises</h3><span>Fictional businesses · practice work</span></div><div class="list" id="cards"></div></div>
   </div></section>
@@ -558,8 +698,8 @@ const SITE = {
     {n:"Content creation and strategy", d:"Planning what to say, where and why, for different audiences.", u:["social-campaign","seo-strategy","golden-mess"]},
     {n:"Digital marketing research", d:"Audience assumptions and search intent for my concept briefs, and audience research on my own project.", u:["seo-strategy","social-campaign","golden-mess"]},
     {n:"SEO", d:"Keyword themes, page mapping and on-page copy for a concept site.", u:["seo-strategy"]},
-    {n:"Branding and creative direction", d:"A simple colour palette and tone of voice for each brand, plus identity work on my own project.", u:["social-campaign","seo-strategy","golden-mess"]},
-    {n:"Website design and development", d:"Planning site structure, and building this portfolio.", u:["seo-strategy","golden-mess"], extra:"This website"}
+    {n:"Branding and creative direction", d:"Building brand identities through colour, tone of voice and packaging direction.", u:["social-campaign","seo-strategy","golden-mess","zurea"]},
+    {n:"Website design and development", d:"Planning site structure and building responsive web experiences, including the ZURÉA storefront.", u:["seo-strategy","golden-mess","zurea"], extra:"This website"}
   ],
   learn: [
     {n:"Email marketing", d:"Welcome emails, list building and consent."},
@@ -624,8 +764,7 @@ const PROJECTS = [
    notice:"Golden Mess is an ongoing project that I develop independently. Its details are private, and no results or performance figures are claimed on this page.",
    sections:[
     {h:"About the project", p:"Golden Mess is an independent creative brand project that I’m developing alongside my studies. It gives me a real setting to practise branding, audience research, visual identity, creative direction and digital marketing, and to learn from the work as it grows."},
-    {h:"Skills I’m developing", v:"tiles", list:["Brand development: shaping how a brand looks, sounds and feels.","Audience research: learning about the people a brand is for.","Visual identity: building a consistent look across everything the brand makes.","Creative direction: guiding ideas so the whole project feels connected.","Digital marketing: planning how a brand shows up online."]},
-    {h:"Status", p:"Ongoing and in development. I’ll add more here when the project is ready to be shared."}
+    {h:"Skills I’m developing", v:"tiles", list:["Brand development: shaping how a brand looks, sounds and feels.","Audience research: learning about the people a brand is for.","Visual identity: building a consistent look across everything the brand makes.","Creative direction: guiding ideas so the whole project feels connected.","Digital marketing: planning how a brand shows up online.","Brand voice: developing a consistent tone for the website, social posts and brand materials."]}
    ]},
  { id:"zanzibar-resort", title:"A Slower Kind of Escape", sub:"Zanzibar Resort · Paid Media & Hospitality Branding", badge:"Fictional Concept Exercise", tint:"#E9DFD0", photo:"",
    blurb:"A luxury hospitality campaign concept for a fictional Zanzibar retreat, from Instagram discovery to a stay enquiry.",
@@ -650,14 +789,119 @@ const PROJECTS = [
       "Lead quality: Review completed enquiries by campaign, with qualification based on dates, party size and fit for the stay.",
       "Decision: Use completed enquiries and lead quality to guide spend. Use landing visits and enquiry starts to diagnose where interest drops away."
     ]}
-   ]}
+   ]},
+ {
+  "id": "zurea",
+  "title": "ZURÉA | Tanzanian Botanics",
+  "sub": "Brand Identity · Packaging · E-commerce",
+  "badge": "Educational Concept Project",
+  "blurb": "A luxury botanical skincare brand and interactive e-commerce concept for Aureva Zanzibar Resort.",
+  "tags": [
+    "Brand Identity",
+    "Product Packaging",
+    "Responsive Web Development",
+    "E-commerce"
+  ],
+  "lead": "A luxury botanical skincare brand and interactive e-commerce concept for Aureva Zanzibar Resort, inspired by Tanzanian botanicals and the pace of a Zanzibar spa ritual.",
+  "notice": "Educational concept project. The packaging visuals are generated concepts. The storefront is a demonstration and does not accept orders or payments.",
+  "liveUrl": "https://evelin333-art.github.io/zurea-tanzanian-botanics/",
+  "sections": [
+    {
+      "h": "Brand identity",
+      "v": "zurea-identity",
+      "p": "The botanical emblem and spaced serif wordmark sit alongside muted olive, warm ivory and gold. The editorial imagery connects ingredients such as baobab, moringa and Zanzibar clove with the resort’s spa setting."
+    },
+    {
+      "h": "Product packaging",
+      "v": "zurea-products",
+      "p": "The visual range covers 16 concepts across face, body, hands and lips, and bath. Amber glass, gold closures and restrained labels connect the collection across dropper bottles, jars, tubes and pump dispensers."
+    },
+    {
+      "h": "Website development",
+      "v": "tiles",
+      "p": "I built a responsive storefront with React and TypeScript, using one product catalogue to power browsing, product details and the demonstration shopping bag.",
+      "list": [
+        "Responsive design: The catalogue moves from one column on phones to two on wider screens and three on desktop. Navigation and the product detail views adapt to smaller screens.",
+        "Product discovery: Search by name, ingredient or category, combine category, botanical and size filters, and sort by featured order or product name.",
+        "Demonstration shopping bag: Add products, adjust quantities or remove items in the bag drawer. Selections persist in the browser, and checkout ends with a demo preview."
+      ]
+    }
+  ]
+}
+];
+
+const ZUREA_PRODUCTS = [
+  [
+    "Baobab Facial Oil",
+    "01-baobab-facial-oil_270faf36.jpg"
+  ],
+  [
+    "Moringa Body Cream",
+    "02-moringa-body-cream_1468886a.jpg"
+  ],
+  [
+    "Coconut Body Scrub",
+    "03-coconut-body-scrub_da297bd3.jpg"
+  ],
+  [
+    "Zanzibar Clove Body Oil",
+    "04-zanzibar-clove-body-oil_c5f0022c.jpg"
+  ],
+  [
+    "Botanical Cleansing Balm",
+    "05-botanical-cleansing-balm_e310f035.jpg"
+  ],
+  [
+    "Moringa Facial Serum",
+    "06-moringa-facial-serum_6f934350.jpg"
+  ],
+  [
+    "Baobab Night Cream",
+    "07-baobab-night-cream_14bfa887.jpg"
+  ],
+  [
+    "Aloe Vera Facial Gel",
+    "08-aloe-vera-facial-gel_bcde763a.jpg"
+  ],
+  [
+    "Coconut & Vanilla Body Butter",
+    "09-coconut-and-vanilla-body-butter_576cfcb4.jpg"
+  ],
+  [
+    "Zanzibar Coffee Body Scrub",
+    "10-zanzibar-coffee-body-scrub_129dc402.jpg"
+  ],
+  [
+    "Hibiscus Facial Mask",
+    "11-hibiscus-facial-mask_3bef2a58.jpg"
+  ],
+  [
+    "Baobab & Shea Hand Cream",
+    "12-baobab-and-shea-hand-cream_cc88f09e.jpg"
+  ],
+  [
+    "Hydrating Facial Mist",
+    "13-hydrating-facial-mist_a52fdc0d.jpg"
+  ],
+  [
+    "Coconut Lip Balm",
+    "14-coconut-lip-balm_b4cd4368.jpg"
+  ],
+  [
+    "Zanzibar Spice Bath Salts",
+    "15-zanzibar-spice-bath-salts_b85a23ec.jpg"
+  ],
+  [
+    "Moringa & Coconut Body Wash",
+    "16-moringa-and-coconut-body-wash_d214649c.jpg"
+  ]
 ];
 
 /* ============ Code below: only edit if you’re comfortable ============ */
 const $ = s => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
-const label = {"social-campaign":"Social campaign","seo-strategy":"SEO strategy","golden-mess":"Golden Mess"};
+const label = {"social-campaign":"Social campaign","seo-strategy":"SEO strategy","golden-mess":"Golden Mess","zurea":"ZURÉA storefront"};
 const ARROW = '<svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 6h18M13 1l5 5-5 5"/></svg>';
 
 /* mockup pieces */
@@ -741,7 +985,7 @@ function resortAds() {
 }
 
 const MOCK = {
-  "golden-mess": (cls) => `<img src="images/golden-mess-champagne-atelier${cls === "golden-mess-case" ? "-case" : ""}.webp" width="1374" height="1100" alt="" loading="lazy" decoding="async">`,
+  "golden-mess": (cls) => `<img src="golden-mess-espresso${cls === "golden-mess-case" ? "-case" : ""}.jpg" width="1402" height="1122" alt="" loading="lazy" decoding="async">`,
   "social-campaign": () => `<div class="stage v-soc">${phone(0,"p1")}${phone(1,"p2")}${phone(2,"p3")}</div>`,
   "seo-strategy": () => `<div class="stage v-seo">
     <div class="bw w1">
@@ -769,7 +1013,7 @@ const MOCK = {
   </div>`
 };
 const visualDescriptions = {
-  "golden-mess": "Golden Mess, brand in development. An illustrative Champagne Atelier stationery composition with an ivory serif wordmark card, a dusty rose card with fine gold arches, fine foil rules and layered vellum.",
+  "golden-mess": "Golden Mess, brand in development. An illustrative Champagne Atelier stationery composition with an ivory card with espresso and bronze serif lettering, a taupe card with fine gold arches, fine foil rules and layered vellum.",
   "social-campaign": "Instagram campaign mockups for The Slow Hour, featuring a flat white and open book on a window-lit café table.",
   "seo-strategy": "Search preview for low-light houseplants and a Fernhill Plant Studio shop mockup with photographs and care notes for ZZ plant, snake plant and golden pothos."
 };
@@ -822,7 +1066,18 @@ const casePhotos = {
     ["fernhill-monstera-detail", "A mature monstera and smaller plants in ceramic pots on a stone table."]
   ]
 };
+function zureaCover(cover = false) {
+  return `<div class="vis zurea-cover${cover ? " zurea-card" : ""}">
+    <img src="${ZUREA_PRODUCTS[0][1]}" alt="ZURÉA Baobab Facial Oil packaging concept" ${cover ? 'loading="lazy"' : ''} decoding="async">
+  </div>`;
+}
+function zureaGallery(items, classes = "") {
+  return `<div class="zurea-gallery ${classes}">${items.map(([caption, file, alt = ""]) => `
+    <figure><img src="${file}" alt="${alt}" loading="lazy" decoding="async"><figcaption>${caption}</figcaption></figure>
+  `).join("")}</div>`;
+}
 function cardVisual(project) {
+  if (project.id === "zurea") return zureaCover(true);
   if (project.id === "zanzibar-resort") return resortVisual(true);
   const photos = casePhotos[project.id];
   if (!photos) return vis(project);
@@ -840,7 +1095,7 @@ const PH_MAIL = /example\.com|your\.email/i.test(SITE.email), PH_LI = /your-prof
 $("#mailText").textContent = PH_MAIL ? "Your email address goes here" : SITE.email;
 [["#mail", PH_MAIL, "mailto:" + SITE.email], ["#li", PH_LI, SITE.linkedin]].forEach(([id, ph, url]) => { const a = $(id); if (ph) { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); } else a.href = url; });
 $("#phnote").hidden = !(PH_MAIL || PH_LI);
-$("#foot").textContent = "© " + new Date().getFullYear() + " " + SITE.name + ". Golden Mess is my real, ongoing creative brand project. Maple & Moss Café, Fernhill Plant Studio and the Zanzibar resort are fictional concept exercises.";
+$("#foot").textContent = "© " + new Date().getFullYear() + " " + SITE.name + ". Golden Mess is my real, ongoing creative brand project. Maple & Moss Café, Fernhill Plant Studio, the Zanzibar resort campaign and ZURÉA are educational concept projects.";
 
 /* approach steps */
 $("#tabs").innerHTML = SITE.approach.map((a, i) => `<button type="button" aria-pressed="${i === 0}" data-i="${i}"><i></i>${a.n}</button>`).join("");
@@ -856,6 +1111,7 @@ showStep(0);
 
 /* case study pages */
 function caseVisual(project) {
+  if (project.id === "zurea") return zureaCover();
   if (project.id === "golden-mess") return `<div class="rv">${vis(project, "golden-mess-case")}</div>`;
   if (project.id === "zanzibar-resort") return `<div class="rv">${resortVisual()}</div>`;
   const photos = casePhotos[project.id];
@@ -881,10 +1137,32 @@ function renderCase(c) {
     else if (v === "pal") b += `<div class="pal">${c.pal.map(([n, h]) => `<div><i style="background:${h}"></i><span>${n}<em>${h}</em></span></div>`).join("")}</div>`;
     else if (v === "resort-gallery") b += resortGallery();
     else if (v === "resort-ads") b += resortAds();
+    else if (v === "zurea-identity") b += zureaGallery([
+      ["Botanical emblem and wordmark", "wordmark.svg", "ZURÉA Tanzanian Botanics"],
+      ["Ingredient-led editorial imagery", "tanzanian-botanics.jpg", "Tanzanian botanicals used as inspiration for ZURÉA"],
+      ["Aureva Zanzibar Resort spa concept", "aureva-spa.jpg", "Editorial image of the Aureva spa setting"]
+    ], "zurea-identity");
+    else if (v === "zurea-products") b += zureaGallery(ZUREA_PRODUCTS);
     else b += li(s);
     return `<section class="cs"><h2>${s.h}</h2><div class="body">${b}</div></section>`;
   };
-  $("#case").innerHTML = `<div class="wrap${c.id === "golden-mess" ? " golden-mess-editorial" : ""}"><a class="back" href="#projects">← Back to projects</a><br><span class="badge ${c.real ? "live" : ""}">${c.badge}</span><p class="eyebrow">${c.sub}</p><h1 style="margin-top:.6rem">${c.title}</h1><p class="lead">${c.lead}</p><div class="notice">${c.notice}</div>${c.id === "seo-strategy" ? '<p class="cta"><a class="btn" href="https://evelin333-art.github.io/fernhill-plant-studio/">Visit Fernhill website</a></p>' : ""}${caseVisual(c)}${c.sections.map(sec).join("")}<div class="next"><a class="btn ghost" href="#${next.id}">Next: ${next.title} ${ARROW}</a><a class="btn" href="#contact">Get in touch ${ARROW}</a></div></div>`;
+  const isGoldenMess = c.id === "golden-mess";
+  const opening = isGoldenMess ? `<section class="golden-mess-teaser" aria-labelledby="golden-mess-reveal">
+    <div class="gm-teaser-copy">
+      <p class="eyebrow">From the studio</p>
+      <h2 id="golden-mess-reveal">A first look. <em>The rest is under wraps.</em></h2>
+      <p>For now, the wordmark and stationery are your first clues. They set the tone for a project I’m still building behind the scenes.</p>
+    </div>
+    ${caseVisual(c)}
+    <details class="gm-stationery">
+      <summary>Take a closer look at the stationery</summary>
+      <div class="gm-stationery-detail">
+        <img src="golden-mess-espresso.jpg" width="1402" height="1122" loading="lazy" decoding="async" alt="Golden Mess stationery with layered ivory and taupe papers and fine gold arches.">
+        <p>The thin foil lines and layered papers are an early direction for how Golden Mess might feel in print.</p>
+      </div>
+    </details>
+  </section>` : "";
+  $("#case").innerHTML = `<div class="wrap${c.id === "golden-mess" ? " golden-mess-editorial" : ""}"><a class="back" href="#projects">← Back to projects</a><br><span class="badge ${c.real ? "live" : ""}">${c.badge}</span><p class="eyebrow">${c.sub}</p><h1 style="margin-top:.6rem">${c.title}</h1>${opening}<p class="lead">${c.lead}</p><div class="notice">${c.notice}</div>${c.id === "seo-strategy" ? '<p class="cta"><a class="btn" href="https://evelin333-art.github.io/fernhill-plant-studio/">Visit Fernhill website</a></p>' : ""}${c.liveUrl ? `<p class="zurea-live"><a class="btn" href="${c.liveUrl}">Visit live website</a></p>` : ""}${isGoldenMess ? "" : caseVisual(c)}${c.sections.map(sec).join("")}<div class="next"><a class="btn ghost" href="#${next.id}">Next: ${next.title} ${ARROW}</a><a class="btn" href="#contact">Get in touch ${ARROW}</a></div></div>`;
   document.title = c.title + " | " + SITE.name;
   reveal($("#case"));
 }
