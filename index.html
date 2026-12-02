@@ -465,15 +465,15 @@ th{font:400 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;colo
     <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="Seal reading: curious, considered, creative">
       <defs>
         <path id="seal-upper-arc" d="M17 60a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/>
-        <path id="seal-lower-arc" d="M9 60a51 51 0 1 0 102 0a51 51 0 1 0-102 0"/>
+        <path id="seal-lower-arc" d="M60 9a51 51 0 1 0 0 102a51 51 0 1 0 0-102"/>
       </defs>
       <circle cx="60" cy="60" r="57"/>
       <circle cx="60" cy="60" r="38"/>
       <g aria-hidden="true" fill="var(--champ-dark)">
-        <path d="M20.16 37h.01M99.84 37h.01M60 106h.01" stroke="var(--champ-dark)" stroke-width="1.6" stroke-linecap="round"/>
+        <path class="seal-separators" d="M20.16 37h.01M99.84 37h.01M60 106h.01" stroke="var(--champ-dark)" stroke-width="1.6" stroke-linecap="round"/>
         <text text-anchor="middle"><textPath href="#seal-upper-arc" startOffset="25%">Curious</textPath></text>
-        <text text-anchor="middle"><textPath href="#seal-lower-arc" startOffset="41.6667%">Considered</textPath></text>
-        <text text-anchor="middle"><textPath href="#seal-lower-arc" startOffset="8.3333%">Creative</textPath></text>
+        <text text-anchor="middle"><textPath href="#seal-lower-arc" startOffset="66.6667%">Considered</textPath></text>
+        <text text-anchor="middle"><textPath href="#seal-lower-arc" startOffset="33.3333%">Creative</textPath></text>
         <text class="m" x="60" y="66" text-anchor="middle">E.</text>
       </g>
     </svg>
@@ -769,6 +769,32 @@ $("#focus").innerHTML = '<h2 class="sr-only">What I focus on</h2>' + SITE.focus.
 $("#now").innerHTML = SITE.now.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("");
 $("#aboutText").innerHTML = SITE.about.map((t, i) => `<p class="${i ? "" : "big"}">${t}</p>`).join("");
 $("#quote").innerHTML = SITE.quote;
+
+function spaceSealWords() {
+  const words = [...document.querySelectorAll(".seal textPath")];
+  const widths = words.map((word, index) => word.getComputedTextLength() / (index === 0 ? 43 : 51));
+  if (widths.some(width => width <= 0)) return;
+
+  // Match the clear arc between neighboring words, accounting for their different lengths.
+  const fullCircle = 2 * Math.PI;
+  const gap = (fullCircle - widths.reduce((sum, width) => sum + width, 0)) / words.length;
+  let end = widths[0] / 2;
+  const dots = [];
+  words.forEach((word, index) => {
+    if (index > 0) {
+      const center = end + gap + widths[index] / 2;
+      word.setAttribute("startOffset", (100 * (1 - center / fullCircle)).toFixed(4) + "%");
+      end = center + widths[index] / 2;
+    }
+    const angle = end + gap / 2;
+    const x = 60 + 46 * Math.sin(angle);
+    const y = 60 - 46 * Math.cos(angle);
+    dots.push("M" + x.toFixed(2) + " " + y.toFixed(2) + "h.01");
+  });
+  $(".seal-separators").setAttribute("d", dots.join(""));
+}
+spaceSealWords();
+document.fonts?.ready.then(spaceSealWords);
 $("#done").innerHTML = SITE.done.map(s => `<div class="row"><div><h4>${s.n}</h4><p>${s.d}</p></div><div class="tags">${s.u.map(id => `<a href="#${id}">${label[id]}</a>`).join("")}${s.extra ? `<span>${s.extra}</span>` : ""}</div></div>`).join("");
 $("#learn").innerHTML = SITE.learn.map(s => `<div class="row"><div><h4>${s.n}</h4><p>${s.d}</p></div></div>`).join("");
 const casePhotos = {
