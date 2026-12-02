@@ -829,7 +829,7 @@ function renderCase(c) {
     else b += li(s);
     return `<section class="cs"><h2>${s.h}</h2><div class="body">${b}</div></section>`;
   };
-  $("#case").innerHTML = `<div class="wrap${c.id === "golden-mess" ? " golden-mess-editorial" : ""}"><a class="back" href="#projects">← Back to projects</a><br><span class="badge ${c.real ? "live" : ""}">${c.badge}</span><p class="eyebrow">${c.sub}</p><h1 style="margin-top:.6rem">${c.title}</h1><p class="lead">${c.lead}</p><div class="notice">${c.notice}</div>${caseVisual(c)}${c.sections.map(sec).join("")}<div class="next"><a class="btn ghost" href="#${next.id}">Next: ${next.title} ${ARROW}</a><a class="btn" href="#contact">Get in touch ${ARROW}</a></div></div>`;
+  $("#case").innerHTML = `<div class="wrap${c.id === "golden-mess" ? " golden-mess-editorial" : ""}"><a class="back" href="#projects">← Back to projects</a><br><span class="badge ${c.real ? "live" : ""}">${c.badge}</span><p class="eyebrow">${c.sub}</p><h1 style="margin-top:.6rem">${c.title}</h1><p class="lead">${c.lead}</p><div class="notice">${c.notice}</div>${c.id === "seo-strategy" ? '<p class="cta"><a class="btn" href="https://evelin333-art.github.io/fernhill-plant-studio/">Visit Fernhill website</a></p>' : ""}${caseVisual(c)}${c.sections.map(sec).join("")}<div class="next"><a class="btn ghost" href="#${next.id}">Next: ${next.title} ${ARROW}</a><a class="btn" href="#contact">Get in touch ${ARROW}</a></div></div>`;
   document.title = c.title + " | " + SITE.name;
   reveal($("#case"));
 }
