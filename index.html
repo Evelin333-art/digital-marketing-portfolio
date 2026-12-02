@@ -462,7 +462,21 @@ th{font:400 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;colo
 
   <div class="q"><div class="wrap">
     <blockquote id="quote"></blockquote>
-    <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="Seal reading: curious, considered, creative"><defs><path id="arc" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="57"/><circle cx="60" cy="60" r="38"/><text><textPath href="#arc" startOffset="0">Curious · Considered · Creative · </textPath></text><text class="m" x="60" y="66" text-anchor="middle">E.</text></svg>
+    <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="Seal reading: curious, considered, creative">
+      <defs>
+        <path id="seal-upper-arc" d="M17 60a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/>
+        <path id="seal-lower-arc" d="M9 60a51 51 0 1 0 102 0a51 51 0 1 0-102 0"/>
+      </defs>
+      <circle cx="60" cy="60" r="57"/>
+      <circle cx="60" cy="60" r="38"/>
+      <g aria-hidden="true" fill="var(--champ-dark)">
+        <path d="M20.16 37h.01M99.84 37h.01M60 106h.01" stroke="var(--champ-dark)" stroke-width="1.6" stroke-linecap="round"/>
+        <text text-anchor="middle"><textPath href="#seal-upper-arc" startOffset="25%">Curious</textPath></text>
+        <text text-anchor="middle"><textPath href="#seal-lower-arc" startOffset="41.6667%">Considered</textPath></text>
+        <text text-anchor="middle"><textPath href="#seal-lower-arc" startOffset="8.3333%">Creative</textPath></text>
+        <text class="m" x="60" y="66" text-anchor="middle">E.</text>
+      </g>
+    </svg>
   </div></div>
 
   <section id="skills"><div class="wrap">
