@@ -228,6 +228,16 @@ h2+.lede{margin-top:1.25rem}
 .a3{background:#44503F;color:#F6EEDC}
 .a3 .art-kicker{left:0;right:0;top:0;padding:1.15em 1.55em;border-top:2px solid #C0C6B4}
 .poll b{display:block;background:#F6EEDC;color:#44503F;border-radius:9em;padding:.56em 1em;font:500 1.34em var(--sans);margin-top:.48em}
+.a2,.a3{background:#463426;color:#FFF6E6}
+.art .cafe-post-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.a2 .cafe-post-photo{object-position:62% center}
+.a3 .cafe-post-photo{object-position:53% center}
+.a2::after,.a3::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(28,20,15,.96),rgba(28,20,15,.82) 43%,rgba(28,20,15,.16) 72%,rgba(28,20,15,.66))}
+.a2>:not(img),.a3>:not(img){z-index:1}
+.a2 li{border-bottom-color:rgba(255,246,230,.32)}
+.a2 .dots i{background:#BBA88F}.a2 .dots i.on{background:#FFF6E6}
+.a3 .art-kicker{top:1.6em;left:1.6em;right:auto;padding:0;border:0}
+.a3 .art-kicker,.a1 .art-kicker,.a2 .art-kicker,.a2 small{text-shadow:0 1px 4px #211710}
 .ft{display:flex;gap:1.1em;padding:.8em 1.45em .5em}
 .ft svg{width:2.15em;height:2.15em;fill:none;stroke:#2A201A;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ft svg:last-child{margin-left:auto}
@@ -661,6 +671,11 @@ const ART = [
   '<p class="t">What would you do with a slow hour?</p><div class="poll"><b>Read</b><b>Catch up with a friend</b><b>Work in peace</b></div>'
 ];
 const slowHourPhoto = '<img class="slow-hour-photo" src="images/maple-slow-hour.webp" width="624" height="624" loading="lazy" decoding="async" alt="Flat white in a ceramic cup beside an open book on a window-lit oak café table.">';
+const cafePostPhotos = [
+  slowHourPhoto,
+  '<img class="cafe-post-photo" src="images/maple-cafe-interior.webp" width="620" height="620" loading="lazy" decoding="async" alt="">',
+  '<img class="cafe-post-photo" src="images/maple-flat-white-pour.webp" width="620" height="620" loading="lazy" decoding="async" alt="">'
+];
 const plants = [
   {file:"zz", name:"ZZ plant", detail:"Glossy leaves. Easy to care for.", alt:"ZZ plant with glossy leaves in a muted olive ceramic pot."},
   {file:"snake", name:"Snake plant", detail:"Upright leaves for narrow spaces.", alt:"Snake plant with upright striped leaves in a terracotta pot."},
@@ -674,7 +689,7 @@ const plantCards = plants.map(({file, name, detail, alt}) => `
 const phone = (i, cls = "") => `
   <div class="ph ${cls}"><div class="scr">
     <div class="hd"><span class="cafe-avatar" aria-hidden="true"><em>M</em></span><div><b>mapleandmoss.example</b><small>Maple &amp; Moss Café</small></div></div>
-    <div class="art a${i + 1}">${i === 0 ? slowHourPhoto : ""}<span class="art-kicker">${artKickers[i]}</span>${ART[i]}</div>
+    <div class="art a${i + 1}">${cafePostPhotos[i]}<span class="art-kicker">${artKickers[i]}</span>${ART[i]}</div>
     <div class="ft">${IC}${bookmark}</div>
     <p class="insta-caption">${postCaptions[i]}</p>
   </div></div>`;
